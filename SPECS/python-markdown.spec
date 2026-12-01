@@ -3,13 +3,15 @@
 
 Name:           python-%{pkgname}
 Version:        3.5.1
-Release:        7%{?dist}
+Release:        7%{?dist}.1
 Summary:        Markdown implementation in Python
 License:        BSD-3-Clause
 URL:            https://python-markdown.github.io/
 Source0:        %{pypi_source}
 # https://redhat.atlassian.net/browse/RHEL-153741
 Patch0:         python-markdown-3.5.1-fix-CVE-2025-69534.patch
+# https://redhat.atlassian.net/browse/RHEL-295778
+Patch1:         python-markdown-3.5.1-fix-CVE-2019-25781.patch
 BuildArch:      noarch
 BuildRequires:  python3-devel
 BuildRequires:  python3-PyYAML
@@ -66,6 +68,9 @@ PYTHONPATH=%{buildroot}%{python3_sitelib} \
 
 
 %changelog
+* Tue Nov 03 2026 David King <dking@redhat.com> - 3.5.1-7.1
+* Fix CVE-2019-25781 (RHEL-295778)
+
 * Thu Apr 30 2026 David King <amigadave@amigadave.com> - 3.5.1-7
 * Fix CVE-2025-69534 (RHEL-153741)
 
